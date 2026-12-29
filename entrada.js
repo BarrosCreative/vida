@@ -11,6 +11,6 @@ $('pr').onclick=()=>{troca(!novo);av(novo?'Use uma senha só deste app, com 12 c
 const cria=async()=>{if($('se').value.length<12)return av('A senha precisa de 12 caracteres ou mais.');if($('se').value!=$('s2').value)return av('As duas senhas estão diferentes.');$('go').disabled=true;av('Criando...');
  try{await C.criar($('em').value.trim(),$('se').value);$('se').value=$('s2').value='';troca(false);av('Pronto. Abra o e-mail de confirmação que chegou para você e toque no link.')}catch(e){av(e.codigo=='negado'?'Não consegui criar com estes dados. Confira o e-mail e tente uma senha mais forte.':M[e.codigo])}$('go').disabled=false};
 $('f').onsubmit=async ev=>{ev.preventDefault();if(novo)return cria();$('go').disabled=true;av('Entrando...');try{await C.entrar($('em').value.trim(),$('se').value);$('se').value='';await abre()}catch(e){if(e.codigo=='acesso')await C.sair();falhou(e)}};
-const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap';document.head.append(l);
+const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap';document.head.append(l);
 let pi;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pi=e;$('ins').hidden=false});$('ins').onclick=async()=>{await pi?.prompt();$('ins').hidden=true};
 if(C.sessao()){$('go').disabled=true;av('Abrindo...');abre().catch(falhou)}else $('go').disabled=false})();
