@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Vida</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#1a0812">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src 'self' https://tptklnoqdxomzrcqrszw.supabase.co;script-src 'self';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data:;object-src 'none';base-uri 'none';form-action 'self'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vida">
+<style>
+*{box-sizing:border-box}html{background:#12060d;color-scheme:dark}body{margin:0;min-height:100svh;display:grid;align-content:center;justify-items:center;gap:22px;padding:32px 20px;color:#fff;font:400 17px/1.45 Jost,"Century Gothic",sans-serif;background:linear-gradient(168deg,#6d1735 0%,#470f28 34%,#22091a 68%,#12060d 100%) fixed}
+main{width:min(100%,400px);display:grid;gap:26px}h1{font-weight:200;font-size:clamp(60px,19vw,84px);letter-spacing:-.035em;line-height:1;margin:0}
+form{display:grid;gap:16px;background:linear-gradient(150deg,rgb(255 255 255/.13),rgb(255 255 255/.05) 45%);border:1px solid rgb(255 255 255/.24);border-radius:28px;padding:24px 22px;box-shadow:0 24px 60px rgb(6 2 14/.4)}
+label{display:grid;gap:6px;color:#f0e3ea}input{font:inherit;color:#fff;width:100%;min-height:50px;border-radius:14px;border:1px solid rgb(255 255 255/.32);background:rgb(12 3 10/.5);padding:10px 14px}
+.s{position:relative;display:block}.s input{padding-right:92px}.s button{position:absolute;right:4px;top:3px;min-height:44px;padding:0 12px;background:none;border:0;color:#fff;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.go{min-height:52px;border:0;border-radius:99px;background:#fff;color:#3a0b20;font:500 18px Jost,sans-serif;cursor:pointer}.go:disabled{opacity:.65;cursor:default}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}#av{margin:0;min-height:25px;color:#ffe1ea}details{color:#f0e3ea}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px}details p{margin:4px 0 10px}
+.lk{min-height:44px;padding:0;background:none;border:0;color:#f0e3ea;font:inherit;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}#ins{min-height:48px;border-radius:99px;border:1px solid rgb(255 255 255/.4);background:none;color:#fff;font:inherit;cursor:pointer}[hidden]{display:none!important}
+</style></head><body><main><h1>Vida</h1>
+<form id="f" method="post"><label>E-mail<input id="em" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></label>
+<label>Senha<span class="s"><input id="se" type="password" autocomplete="current-password" required><button type="button" id="ver" aria-pressed="false">Mostrar</button></span></label>
+<label id="lc" hidden>Repita a senha<input id="s2" type="password" autocomplete="new-password"></label>
+<button class="go" id="go" disabled>Entrar</button><p id="av" role="status" aria-live="polite"></p></form>
+<button id="pr" type="button" class="lk">Primeiro acesso: criar senha</button>
+<button id="ins" type="button" hidden>Instalar neste aparelho</button>
+<details><summary>Colocar na tela inicial do celular</summary><p><b>iPhone:</b> abra este link no Safari, toque em Compartilhar e em Adicionar à Tela de Início. Entre com a senha uma vez pelo ícone novo.</p><p><b>Android:</b> abra no Chrome, toque nos três pontos e em Instalar aplicativo.</p></details></main>
+<script src="config.js"></script><script src="cofre.js"></script><script src="entrada.js"></script></body></html>
