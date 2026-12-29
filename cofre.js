@@ -15,11 +15,14 @@ const TIPO={html:'text/html; charset=utf-8',jpg:'image/jpeg',json:'application/j
 const baixar=(b,n)=>api(`/storage/v1/object/authenticated/${b}/${n}`).then(r=>r.blob());
 const enviar=(b,n,x,tipo,troca)=>api(`/storage/v1/object/${b}/${n}`,{method:'POST',headers:{'Content-Type':tipo,...(troca?{'x-upsert':'true'}:{})},body:x});
 const versaoLocal=async()=>{const r=await(await caches.open(PRIV)).match(BASE+'app/versao.json');return r?r.json():null};
+const marca=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);
+// so aceita o arquivo se for exatamente o da versao anunciada
+const certo=async(n,h)=>{for(let i=0;i<4;i++){if(i)await new Promise(r=>setTimeout(r,1500*i));const b=await baixar('app',n);if(await marca(b)==h)return b}throw erro('rede')};
 // baixa o app privado para este aparelho; so troca quando tudo chegou
-const instalar=async(prog=()=>{})=>{const nova=JSON.parse(await(await baixar('app','versao.json')).text()),atual=await versaoLocal();if(atual?.v==nova.v)return false;
- const c=await caches.open(PRIV),tem=atual?.arquivos||{},L=Object.entries(nova.arquivos).filter(([n,h])=>tem[n]!=h),pronto=[];let i=0,feitos=0;
- await Promise.all(Array.from({length:6},async()=>{while(i<L.length){const n=L[i++][0],b=await baixar('app',n);pronto.push([n,b]);prog(++feitos/L.length)}}));
+const instalar=async(prog=()=>{})=>{const nova=JSON.parse(await(await baixar('app','versao.json')).text()),atual=await versaoLocal();const c=await caches.open(PRIV),g=await c.match(BASE+'app/'),bom=g&&await marca(await g.blob())==nova.arquivos['index.html'];if(atual?.v==nova.v&&bom)return false;
+ const tem=atual?.arquivos||{},L=Object.entries(nova.arquivos).filter(([n,h])=>tem[n]!=h||n=='index.html'&&!bom),pronto=[];let i=0,feitos=0;
+ await Promise.all(Array.from({length:6},async()=>{while(i<L.length){const[n,h]=L[i++],b=await certo(n,h);pronto.push([n,b]);prog(++feitos/L.length)}}));
  for(const[n,b]of pronto)await c.put(BASE+'app/'+(n=='index.html'?'':n),new Response(b,{headers:{'Content-Type':TIPO[n.split('.').pop()]||'application/octet-stream'}}));
  await c.put(BASE+'app/versao.json',new Response(JSON.stringify(nova),{headers:{'Content-Type':TIPO.json}}));return true};
 const sair=async()=>{const s=ler();gravar(null);for(const k of Object.keys(localStorage))if(k.startsWith('plp:'))localStorage.removeItem(k);if(window.caches)await caches.delete(PRIV).catch(()=>{});if(s)await auth('logout?scope=local',{},s.a).catch(()=>{})};
-window.Cofre={BASE,PRIV,sessao:ler,entrar:async(email,password)=>guarda(await auth('token?grant_type=password',{email,password})),criar:(email,password)=>auth('signup',{email,password}),api,baixar,enviar,instalar,versaoLocal,sair}})();
+window.Cofre={BASE,PRIV,sessao:ler,entrar:async(email,password)=>guarda(await auth('token?grant_type=password',{email,password})),criar:(email,password)=>auth('signup',{email,password}),api,baixar,certo,enviar,instalar,versaoLocal,sair}})();

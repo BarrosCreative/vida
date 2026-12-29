@@ -17,7 +17,8 @@ window.claude={use:async n=>({user:{id:async()=>uid},db,assets})[n]||null};
 const viva=()=>{if(document.visibilityState=='visible'&&primeira&&navigator.onLine)sinc().catch(e=>{if(e.codigo=='sessao')login()})};
 setInterval(viva,20000);document.addEventListener('visibilitychange',viva);addEventListener('online',viva);
 navigator.serviceWorker?.addEventListener('message',async ev=>{const id=ev.data?.foto,p=ev.ports[0];if(!id||!p)return;try{const b=await C.baixar('fotos',id);await guardaFoto(id,b);p.postMessage(b)}catch{p.postMessage(null)}});
-if(!window.DIRETO)C.instalar().catch(e=>{if(e.codigo=='sessao')login()});
+let mexeu=false;for(const t of['pointerdown','keydown'])addEventListener(t,()=>mexeu=true,{once:true,capture:true});
+if(!window.DIRETO)C.instalar().then(nova=>{if(nova&&!mexeu)location.reload()}).catch(e=>{if(e.codigo=='sessao')login()});
 addEventListener('DOMContentLoaded',()=>{const b=document.createElement('button');b.type='button';b.id='sair';b.textContent='Sair deste aparelho';let certo=false;
  b.onclick=async()=>{let n=0;try{n=Object.keys(JSON.parse(localStorage.getItem('plp:'+uid))?.d||{}).length}catch{}
   if(!certo){certo=true;b.textContent=n?'Há mudanças não enviadas. Sair mesmo assim?':'Tocar de novo para sair';setTimeout(()=>{certo=false;b.textContent='Sair deste aparelho'},6000);return}
