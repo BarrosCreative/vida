@@ -21,5 +21,5 @@ const instalar=async(prog=()=>{})=>{const nova=JSON.parse(await(await baixar('ap
  await Promise.all(Array.from({length:6},async()=>{while(i<L.length){const n=L[i++][0],b=await baixar('app',n);pronto.push([n,b]);prog(++feitos/L.length)}}));
  for(const[n,b]of pronto)await c.put(BASE+'app/'+(n=='index.html'?'':n),new Response(b,{headers:{'Content-Type':TIPO[n.split('.').pop()]||'application/octet-stream'}}));
  await c.put(BASE+'app/versao.json',new Response(JSON.stringify(nova),{headers:{'Content-Type':TIPO.json}}));return true};
-const sair=async()=>{const s=ler();gravar(null);for(const k of Object.keys(localStorage))if(k.startsWith('plp:'))localStorage.removeItem(k);await caches.delete(PRIV).catch(()=>{});if(s)await auth('logout?scope=local',{},s.a).catch(()=>{})};
+const sair=async()=>{const s=ler();gravar(null);for(const k of Object.keys(localStorage))if(k.startsWith('plp:'))localStorage.removeItem(k);if(window.caches)await caches.delete(PRIV).catch(()=>{});if(s)await auth('logout?scope=local',{},s.a).catch(()=>{})};
 window.Cofre={BASE,PRIV,sessao:ler,entrar:async(email,password)=>guarda(await auth('token?grant_type=password',{email,password})),criar:(email,password)=>auth('signup',{email,password}),api,baixar,enviar,instalar,versaoLocal,sair}})();

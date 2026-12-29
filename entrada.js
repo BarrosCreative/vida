@@ -3,7 +3,7 @@ const M={negado:'E-mail ou senha não conferem.',muitas:'Muitas tentativas. Espe
 const reg=navigator.serviceWorker?navigator.serviceWorker.register('sw.js'):Promise.reject();reg.catch(()=>{});
 const abre=async()=>{if(!('serviceWorker'in navigator)||!window.caches)throw Object.assign(new Error,{codigo:'sw'});await Promise.race([reg.then(()=>navigator.serviceWorker.ready),new Promise((_,n)=>setTimeout(n,20000))]).catch(()=>{throw Object.assign(new Error,{codigo:'sw'})});
  if(!await C.versaoLocal())await C.instalar(p=>av(`Preparando o app: ${Math.round(p*100)}%`));navigator.storage?.persist?.().catch(()=>{});location.replace('app/')};
-const falhou=e=>{av(e.codigo=='sw'?'Este navegador não permite guardar o app. Abra fora da janela anônima, no Safari ou no Chrome.':M[e.codigo]||'Não consegui abrir. Tente de novo.');$('go').disabled=false};
+const falhou=e=>{if(e.codigo=='sw'){av('Abrindo...');location.replace('direto.html');return}av(M[e.codigo]||'Não consegui abrir. Tente de novo.');$('go').disabled=false};
 
 $('ver').onclick=()=>{const v=$('se').type=='password';$('se').type=v?'text':'password';$('ver').textContent=v?'Ocultar':'Mostrar';$('ver').setAttribute('aria-pressed',v);$('s2').type=$('se').type};
 let novo=false;const troca=n=>{novo=n;$('lc').hidden=!n;$('s2').required=n;$('se').autocomplete=n?'new-password':'current-password';$('go').textContent=n?'Criar acesso':'Entrar';$('pr').textContent=n?'Já tenho senha':'Primeiro acesso: criar senha'};
